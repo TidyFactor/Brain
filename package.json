@@ -1,0 +1,74 @@
+{
+  "name": "@tidyfactor/brain",
+  "version": "3.0.0",
+  "description": "TidyFactor Brain — Cognitive OS, 4-Tier Memory Taxonomy, Sovereign Workspace Switcher & Native Stdio MCP Server v3.0.0 with BaaS Production Services",
+  "main": "SKILL.md",
+  "bin": {
+    "tidyfactor-brain": "bin/add-skill.js",
+    "add-skill": "bin/add-skill.js",
+    "add-brain-skill": "bin/add-skill.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TidyFactor/Brain.git"
+  },
+  "keywords": [
+    "tidyfactor",
+    "tidyfactor-brain",
+    "mcp-server",
+    "model-context-protocol",
+    "antigravity-ide",
+    "global-brain",
+    "4-tier-memory",
+    "workspace-switcher",
+    "context-caching",
+    "knowledge-items",
+    "multimodal-memory",
+    "project-astra",
+    "notebooklm",
+    "contextual-firewalls",
+    "storage-hygiene",
+    "agentic-ai",
+    "claude-skill"
+  ],
+  "author": "TidyFactor <hello@tidyfactor.com> (https://tidyfactor.com)",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/TidyFactor/Brain/issues"
+  },
+  "homepage": "https://tidyfactor.com",
+  "scripts": {
+    "validate": "python tools/validate_skill.py",
+    "test": "python scripts/test_build.py",
+    "test:mcp": "python scripts/test_mcp_scenarios.py",
+    "mcp:start": "python scripts/mcp_server.py",
+    "hygiene": "python scripts/hygiene.py",
+    "build": "node tools/build-skill.js"
+  },
+  "dependencies": {},
+  "files": [
+    "SKILL.md",
+    "references",
+    "scripts",
+    "manifest.json",
+    "dashboard",
+    "tools",
+    "bin",
+    "brand.json",
+    ".tidyfactor",
+    "AGENTS.md",
+    "README.md",
+    "README.ar.md",
+    "README.fa.md",
+    "README.es.md",
+    "README.pt.md",
+    "README.zh.md",
+    "README.de.md",
+    "README.fr.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

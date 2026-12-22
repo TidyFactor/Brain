@@ -1,0 +1,23 @@
+{
+  "name": "@tidyfactor/brain",
+  "version": "3.0.0",
+  "track": "cognitive-os",
+  "cdl": {
+    "enabled": true,
+    "scoring_axes": ["P", "H", "E", "S", "R", "V", "D"],
+    "negative_constraints_enforced": true,
+    "context_caching_ready": true,
+    "multimodal_memory": true,
+    "mcp_native_server": true,
+    "mcp_tools_count": 15,
+    "baas_production_services": true,
+    "mcp_dashboard_ui": true,
+    "four_tier_memory": true,
+    "workspace_switcher": true
+  },
+  "storage": {
+    "retention_days": 7,
+    "dry_run_default": true,
+    "protected_dirs": ["bin", "builtin", "mcp", "knowledge"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "TidyFactor Brain",
+  "codename": "Cognitive OS",
+  "symbol": "🧠",
+  "theme": "Deep Indigo & Cyber Amethyst",
+  "palette": {
+    "primary": "#6366F1",
+    "secondary": "#A855F7",
+    "accent": "#EC4899",
+    "dark": "#0F172A",
+    "surface": "#1E293B"
+  },
+  "tagline": "Cognitive Operating System, 4-Tier Memory Taxonomy, Sovereign Workspace Switcher & Native MCP Studio v3.0.0 with BaaS Production Services",
+  "tagline_ar": "نظام التشغيل الإدراكي، وتصنيف الذاكرة الرباعي، ومحرك التبديل الذكي بين المشاريع وخدمات BaaS الإنتاجية لخادم MCP المرئي v3.0.0",
+  "category": "core-governance",
+  "version": "3.0.0"
+}

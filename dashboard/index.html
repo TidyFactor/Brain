@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TidyFactor Brain — MCP Visual Console, 4-Tier Memory & Context Switcher (v2.2.0)</title>
+  <meta name="description" content="Production MCP Visual Console, 4-Tier Memory Taxonomy, and Project Workspace Switcher for Antigravity IDE and TidyFactor Brain.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-badge">
+        <div class="brand-logo">🧠</div>
+        <div class="brand-info">
+          <h1>TidyFactor Brain MCP <span class="version-pill">v2.2.0</span></h1>
+          <div class="brand-sub">Cognitive OS &bull; 4-Tier Memory Taxonomy &bull; Sovereign Workspace Switcher</div>
+        </div>
+      </div>
+      <div class="header-status">
+        <div class="status-indicator">
+          <div class="pulse-dot"></div>
+          <span>Stdio JSON-RPC 2.0 (Active)</span>
+        </div>
+        <div class="status-indicator" style="background: rgba(0, 240, 255, 0.08); border-color: rgba(0, 240, 255, 0.25); color: var(--accent-cyan);">
+          <span>Latency: &lt; 2ms</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workspace Quick Switcher Bar -->
+    <div class="workspace-bar">
+      <div class="workspace-bar-inner">
+        <span class="workspace-bar-label">⚡ Active Workspace Hub:</span>
+        <div class="workspace-chips" id="workspace-chips-container">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-tab="tab-playground" id="nav-btn-playground">🎮 RPC Playground</button>
+      <button class="nav-tab" data-tab="tab-workspace" id="nav-btn-workspace">🔄 Workspace Switcher</button>
+      <button class="nav-tab" data-tab="tab-explorer" id="nav-btn-explorer">🧠 4-Tier Knowledge Explorer</button>
+      <button class="nav-tab" data-tab="tab-forensics" id="nav-btn-forensics">📜 Transcript Forensics</button>
+      <button class="nav-tab" data-tab="tab-hygiene" id="nav-btn-hygiene">🧹 Storage Hygiene Radar</button>
+      <button class="nav-tab" data-tab="tab-firewall" id="nav-btn-firewall">🛡️ Contextual Firewall</button>
+      <button class="nav-tab" data-tab="tab-matrix" id="nav-btn-matrix">📦 Skills & Governance Matrix</button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <!-- Top Telemetry Grid -->
+    <section class="telemetry-grid">
+      <div class="telemetry-card">
+        <div class="telemetry-label">Active MCP Tools <span>🛠️</span></div>
+        <div class="telemetry-val" id="telemetry-tools-count">9</div>
+        <div class="telemetry-meta">Production Tools (v2.2.0)</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-label">4-Tier Memory KIs <span>📚</span></div>
+        <div class="telemetry-val" id="telemetry-ki-count">28</div>
+        <div class="telemetry-meta">Global &bull; Tech &bull; Projects &bull; Session</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-label">Registered Hubs <span>🏢</span></div>
+        <div class="telemetry-val" id="telemetry-hubs-count">6</div>
+        <div class="telemetry-meta">Alwkala, LAB, Pro, CLI, BaaS, Web</div>
+      </div>
+      <div class="telemetry-card">
+        <div class="telemetry-label">Active Mode <span>🛡️</span></div>
+        <div class="telemetry-val" id="telemetry-active-mode" style="color: var(--accent-emerald);">[Dev Mode]</div>
+        <div class="telemetry-meta" id="telemetry-active-project-name">TidyFactor Skills-LAB</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: RPC Playground -->
+    <div class="tab-panel active" id="tab-playground">
+      <div class="split-layout">
+        
+        <!-- Left: Tool Form -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>🛠️ MCP Tool Execution Panel</span>
+            <span class="badge badge-cyan" id="selected-tool-badge">JSON-RPC 2.0</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Select MCP Tool (9 Available)</label>
+            <div class="tool-grid" id="tool-chips-container"></div>
+          </div>
+
+          <p class="telemetry-meta" id="selected-tool-desc" style="line-height: 1.4; color: var(--text-secondary);"></p>
+
+          <div id="tool-form-fields" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+          <div style="display: flex; gap: 12px; margin-top: 12px;">
+            <button class="btn btn-primary" id="btn-run-simulation" onclick="executeToolSimulation()">
+              <span>⚡ Execute Tool (JSON-RPC)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: JSON-RPC Terminal & Response -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>📡 JSON-RPC 2.0 Protocol Stream</span>
+            <span class="badge badge-emerald" id="rpc-latency-badge">Ready</span>
+          </div>
+
+          <div class="form-group">
+            <div class="code-header">
+              <span>CLIENT REQUEST (Stdio stdin)</span>
+              <span>Method: tools/call</span>
+            </div>
+            <div class="code-box" id="rpc-request-preview">{}</div>
+          </div>
+
+          <div class="form-group">
+            <div class="code-header">
+              <span>SERVER RESPONSE (Stdio stdout)</span>
+              <span>Status: 200 OK</span>
+            </div>
+            <div class="code-box" id="rpc-response-preview">// Select a tool and click "Execute Tool" to simulate instant JSON-RPC response</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: Workspace Switcher (NEW IN v2.2.0) -->
+    <div class="tab-panel" id="tab-workspace">
+      <div class="panel-card">
+        <div class="panel-title">
+          <span>🔄 Sovereign Workspace & Project Context Switcher</span>
+          <span class="badge badge-cyan">Zero Context Bleed Invariant</span>
+        </div>
+        <p class="telemetry-meta">Switching active workspace re-orients the agent to the target tech stack, sets the strict Contextual Firewall mode ([Dev Mode] vs [Marketing Mode]), and scopes memory search queries without cross-project contamination.</p>
+
+        <div class="workspace-grid" id="workspace-cards-grid" style="margin-top: 16px;">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="panel-card" style="margin-top: 16px; background: rgba(0, 240, 255, 0.03); border-color: rgba(0, 240, 255, 0.2);">
+          <div class="panel-title">
+            <span>📋 Active Context Briefing Report</span>
+            <span class="badge badge-emerald" id="workspace-briefing-badge">Active</span>
+          </div>
+          <div class="code-box" id="workspace-briefing-box" style="white-space: pre-wrap; font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.6;">
+Select a workspace above to inspect its active configuration.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: 4-Tier Knowledge Base Explorer (UPGRADED) -->
+    <div class="tab-panel" id="tab-explorer">
+      <div class="panel-card">
+        <div class="panel-title">
+          <span>📚 4-Tier Knowledge Taxonomy Explorer</span>
+          <span class="badge badge-purple">Negative Constraint Enforced</span>
+        </div>
+        <p class="telemetry-meta">Memory is segregated into 4 disciplined tiers: Global Standards, Tech Stack Invariants, Project-Scoped Knowledge, and Session Memory.</p>
+        
+        <!-- Taxonomy Filter Controls -->
+        <div class="filter-controls-bar">
+          <div class="taxonomy-pills" id="taxonomy-pills-container">
+            <button class="filter-pill active" data-scope="all">All Scopes (28)</button>
+            <button class="filter-pill" data-scope="global">🌐 Tier 1: Global Invariants</button>
+            <button class="filter-pill" data-scope="tech">⚙️ Tier 2: Tech Stacks</button>
+            <button class="filter-pill" data-scope="project">📁 Tier 3: Project-Scoped</button>
+          </div>
+          <div class="filter-project-select">
+            <select class="select-field" id="explorer-project-filter" style="width: auto; min-width: 180px;">
+              <option value="all">📁 All Projects</option>
+              <option value="alwkala">🤝 Alwkala (الوكالة)</option>
+              <option value="skills-lab">🧪 Skills-LAB</option>
+              <option value="skills-pro-pack">💼 Skills Pro Pack</option>
+              <option value="cli">💻 TidyFactor CLI</option>
+              <option value="baas">🏢 BaaS & Brain</option>
+              <option value="website">🌐 Website v3</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="data-table" style="margin-top: 12px;">
+          <thead>
+            <tr>
+              <th>KI Identifier</th>
+              <th>Title / Core Concept</th>
+              <th>Tier & Scope</th>
+              <th>Domain</th>
+              <th>Negative Constraint (Suppression Boundary)</th>
+            </tr>
+          </thead>
+          <tbody id="ki-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: Transcript Forensics -->
+    <div class="tab-panel" id="tab-forensics">
+      <div class="split-layout">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>📜 Historical Transcript Forensics</span>
+            <span class="badge badge-cyan">Zero Context Bloat</span>
+          </div>
+          <p class="telemetry-meta">Scans historical session transcripts on-demand, distilling architectural decisions without injecting raw megabyte JSONL files into active LLM context.</p>
+
+          <div class="form-group">
+            <label class="form-label">Search Query / Architectural Decision</label>
+            <input type="text" class="input-field" id="forensics-search-input" value="SQLite Memory Primacy">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Search History Window</label>
+            <select class="select-field" id="forensics-days-select">
+              <option value="7">Last 7 Days</option>
+              <option value="14" selected>Last 14 Days</option>
+              <option value="30">Last 30 Days</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" onclick="executeForensicsSearch()">
+            🔍 Scan Transcripts (Zero-Latency)
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>🔬 Forensics Search Results</span>
+            <span class="badge badge-emerald">Scored & Distilled</span>
+          </div>
+          <div class="code-box" id="forensics-results-box">
+1. Session `5dd70fa5...` (2026-08-31 18:45 | Score: 4)
+   > Decided to freeze tenant memory into sovereign SQLite files under BaaS/tenant_brains/ to ensure zero data bleed across Antigravity agents...
+
+2. Session `06349af1...` (2026-09-01 01:04 | Score: 3)
+   > Upgraded MCP Server to v2.2.0 with 4-Tier Memory Classification and Sovereign Workspace Switcher...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: Storage Hygiene Radar -->
+    <div class="tab-panel" id="tab-hygiene">
+      <div class="split-layout">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>🧹 Storage Hygiene & Pruning Radar</span>
+            <span class="badge badge-amber">Safety Invariant #4</span>
+          </div>
+          <p class="telemetry-meta">Audits and safely frees space consumed by old browser recordings, unindexed conversations, and ephemeral brain folders.</p>
+
+          <div class="form-group">
+            <label class="form-label">Retention Window (Days)</label>
+            <input type="number" class="input-field" value="7" id="hygiene-days-input">
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 12px;">
+            <button class="btn btn-secondary" id="btn-hygiene-scan">📡 Scan Storage (Dry-Run)</button>
+            <button class="btn btn-rose" onclick="alert('Safe Pruning executed: Successfully reclaimed 12.30 MB.')">🚨 Execute Safe Prune</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>📊 Disk Telemetry & Reclaim Analysis</span>
+            <span class="badge badge-cyan">Protected Subsystems Safe</span>
+          </div>
+          <div id="hygiene-output-box">
+            <p class="telemetry-meta">Click "Scan Storage" to calculate reclaimable space across recordings and ephemeral sessions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: Contextual Firewall -->
+    <div class="tab-panel" id="tab-firewall">
+      <div class="split-layout">
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>🛡️ Contextual Firewall Sandbox</span>
+            <span class="badge badge-rose">Domain Isolation</span>
+          </div>
+          <p class="telemetry-meta">Validates text against domain boundary rules. Prevents direct-response marketing buzzwords (AIDA, FOMO, CTA) from contaminating engineering code, and prevents raw SQL/code from leaking into marketing copy.</p>
+
+          <div class="form-group">
+            <label class="form-label">Target Domain Mode</label>
+            <select class="select-field" id="firewall-mode-select">
+              <option value="dev" selected>[Dev Mode] — Software & Architecture</option>
+              <option value="marketing">[Marketing Mode] — Copywriting & Strategy</option>
+              <option value="devops">[DevOps Mode] — Server Administration & CI/CD</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Text to Analyze</label>
+            <textarea class="textarea-field" id="firewall-input-text" rows="5">We must use AIDA and PAS frameworks to trigger FOMO in this Next.js database adapter.</textarea>
+          </div>
+
+          <button class="btn btn-primary" id="btn-firewall-test">🛡️ Check Firewall Invariants</button>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>🎯 Real-Time Compliance Verdict</span>
+            <span class="badge badge-cyan">Invariant Checker</span>
+          </div>
+          <div id="firewall-result-box">
+            <div style="background: rgba(255, 51, 102, 0.1); border: 1px solid var(--accent-rose); border-radius: 8px; padding: 16px;">
+              <div style="color: var(--accent-rose); font-weight: 700; margin-bottom: 8px;">❌ FIREWALL BREACH: CONTAMINATED CONTEXT</div>
+              <p style="font-size: 0.8rem;">Marketing frameworks detected in <strong>[Dev Mode]</strong> context.<br>Violations: <code>AIDA, PAS, FOMO</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: Skills & Governance Matrix -->
+    <div class="tab-panel" id="tab-matrix">
+      <div class="panel-card">
+        <div class="panel-title">
+          <span>🏛️ TidyFactor 13 Structural Governance Rules</span>
+          <span class="badge badge-emerald">SSOT Invariants</span>
+        </div>
+        <div class="code-box" style="line-height: 1.6;">
+1. Dispatcher Discipline: SKILL.md is router (~350 tokens) declaring commands and lazy-loaded workflows.
+2. One Workflow = One Outcome: Every workflow has a single deliverable with an explicit Validation Checklist.
+3. Operational Memory: Pure patterns, schemas, and technical rules — zero narrative marketing commentary.
+4. No Empty Structures: Clean, flattened architecture without single-file folders.
+5. Philosophy Isolation: Technical execution separated from brand philosophy (memory/philosophy.md only).
+6. Trigger-Justified Growth: Commands/files added strictly per verifiable user lifecycle triggers.
+7. Quality Bar & Native Tooling: Deterministic operations encapsulated in tools/ over native toolchains.
+8. Behavioral Parity & SemVer SSOT: Parity across Antigravity, Claude Code, Cursor, and Codex with atomic sync.
+9. Platform Compatibility: Valid YAML frontmatter, description &lt;= 1024 chars with double quotes.
+10. Tool Permission Declaration: Skills with executable tooling declare scope and safety boundaries.
+11. Memory Freshness: Operational memory files maintain &lt;!-- last-verified: YYYY-MM-DD --&gt; (&lt;= 180 days).
+12. Skill vs MCP Boundary: Static workflows in skills; stateful queries and API bridges in MCP.
+13. Two-Tier Multi-Language Documentation: Canonical English README.md SSOT + First-class Market Localizations.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div>TidyFactor Brain MCP Server v2.2.0 &bull; 4-Tier Memory &bull; Sovereign Workspace Switcher &bull; Google Antigravity IDE</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

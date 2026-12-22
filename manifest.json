@@ -1,0 +1,100 @@
+{
+  "manifest_schema_version": "1.1.0",
+  "skill_id": "tidyfactor-brain",
+  "skill_root_anchor": "self",
+  "tools": [
+    {
+      "name": "mcp_server",
+      "description": "Starts the native stdio JSON-RPC 2.0 MCP server exposing memory, hygiene, firewall, and skill runner tools.",
+      "entrypoint": { "runtime": "python3", "script": "scripts/mcp_server.py" },
+      "invocation": {
+        "cli_pattern": "{runtime} \"{skill_root}/{script}\"",
+        "args": []
+      },
+      "output": { "format": "json", "channel": "stdout" },
+      "runtime_requirements": { "isolation_recommended": false, "dependencies": [] },
+      "invoked_by_commands": ["mcp"]
+    },
+    {
+      "name": "extract_ki",
+      "description": "Extracts a structured Knowledge Item (KI) into the 4-tier memory taxonomy.",
+      "entrypoint": { "runtime": "python3", "script": "scripts/extract_ki.py" },
+      "invocation": {
+        "cli_pattern": "{runtime} \"{skill_root}/{script}\" --id \"{id}\" --domain \"{domain}\" --scope \"{scope}\" --modality \"{modality}\" --title \"{title}\" --trigger \"{trigger}\"",
+        "args": [
+          { "name": "id", "type": "string", "required": true, "flag": "--id", "description": "Unique identifier (e.g. KI-Postgres-Buffer-Tuning)" },
+          { "name": "domain", "type": "string", "required": false, "default": "Development", "flag": "--domain" },
+          { "name": "scope", "type": "string", "required": false, "default": "tech", "flag": "--scope" },
+          { "name": "modality", "type": "string", "required": false, "default": "text", "flag": "--modality" },
+          { "name": "title", "type": "string", "required": false, "default": "Untitled Rule", "flag": "--title" },
+          { "name": "trigger", "type": "string", "required": false, "flag": "--trigger" }
+        ]
+      },
+      "output": { "format": "json", "channel": "stdout" },
+      "runtime_requirements": { "isolation_recommended": false, "dependencies": [] },
+      "invoked_by_commands": ["learn"]
+    },
+    {
+      "name": "hygiene",
+      "description": "Audits or prunes expired session artifacts and stale temporary memory files.",
+      "entrypoint": { "runtime": "python3", "script": "scripts/hygiene.py" },
+      "invocation": {
+        "cli_pattern": "{runtime} \"{skill_root}/{script}\" --days {days} {flags}",
+        "args": [
+          { "name": "days", "type": "integer", "required": false, "default": 7, "flag": "--days", "description": "Retention period in days" },
+          { "name": "dry_run", "type": "boolean", "required": false, "default": true, "flag": "--dry-run" },
+          { "name": "force", "type": "boolean", "required": false, "default": false, "flag": "--force" }
+        ]
+      },
+      "output": { "format": "json", "channel": "stdout" },
+      "runtime_requirements": { "isolation_recommended": false, "dependencies": [] },
+      "invoked_by_commands": ["hygiene", "prune"]
+    },
+    {
+      "name": "recall_transcript",
+      "description": "Searches historical conversation transcripts within a retention window.",
+      "entrypoint": { "runtime": "python3", "script": "scripts/recall_transcript.py" },
+      "invocation": {
+        "cli_pattern": "{runtime} \"{skill_root}/{script}\" --query \"{query}\" --days {days} --limit {limit}",
+        "args": [
+          { "name": "query", "type": "string", "required": true, "flag": "--query" },
+          { "name": "days", "type": "integer", "required": false, "default": 14, "flag": "--days" },
+          { "name": "limit", "type": "integer", "required": false, "default": 3, "flag": "--limit" }
+        ]
+      },
+      "output": { "format": "json", "channel": "stdout" },
+      "runtime_requirements": { "isolation_recommended": false, "dependencies": [] },
+      "invoked_by_commands": ["recall"]
+    },
+    {
+      "name": "refactor_knowledge",
+      "description": "Performs a structural audit across the knowledge base root directory.",
+      "entrypoint": { "runtime": "python3", "script": "scripts/refactor_knowledge.py" },
+      "invocation": {
+        "cli_pattern": "{runtime} \"{skill_root}/{script}\" {flags}",
+        "args": [
+          { "name": "audit", "type": "boolean", "required": false, "default": true, "flag": "--audit" },
+          { "name": "path", "type": "path", "required": false, "flag": "--path" }
+        ]
+      },
+      "output": { "format": "json", "channel": "stdout" },
+      "runtime_requirements": { "isolation_recommended": false, "dependencies": [] },
+      "invoked_by_commands": ["audit", "govern"]
+    },
+    {
+      "name": "generate_audio_overview",
+      "description": "Generates a structured technical podcast script markdown artifact from a topic.",
+      "entrypoint": { "runtime": "python3", "script": "scripts/generate_audio_overview.py" },
+      "invocation": {
+        "cli_pattern": "{runtime} \"{skill_root}/{script}\" --topic \"{topic}\" --output \"{output}\"",
+        "args": [
+          { "name": "topic", "type": "string", "required": false, "flag": "--topic" },
+          { "name": "output", "type": "path", "required": false, "default": "audio_overview_script.md", "flag": "--output" }
+        ]
+      },
+      "output": { "format": "json", "channel": "stdout" },
+      "runtime_requirements": { "isolation_recommended": false, "dependencies": [] },
+      "invoked_by_commands": ["brief"]
+    }
+  ]
+}
