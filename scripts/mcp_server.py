@@ -48,14 +48,14 @@ if BAAS_ROOT.exists() and str(BAAS_ROOT) not in sys.path:
     sys.path.insert(0, str(BAAS_ROOT))
 
 try:
-    from vss_service import (
+    from vss_service import (  # pyrefly: ignore[missing-import]
         semantic_search_vss as baas_semantic_search_vss,
         list_marketplace_packs as baas_list_marketplace_packs,
         clone_knowledge_pack as baas_clone_knowledge_pack
     )
-    from ast_audit_service import audit_codebase_ast as baas_audit_codebase_ast
-    from infra_probe_service import probe_server_health as baas_probe_server_health
-    from media_pipeline_service import process_media_pipeline as baas_process_media_pipeline
+    from ast_audit_service import audit_codebase_ast as baas_audit_codebase_ast  # pyrefly: ignore[missing-import]
+    from infra_probe_service import probe_server_health as baas_probe_server_health  # pyrefly: ignore[missing-import]
+    from media_pipeline_service import process_media_pipeline as baas_process_media_pipeline  # pyrefly: ignore[missing-import]
     BAAS_SERVICES_AVAILABLE = True
     logger.info("BaaS Production Services v3.0.0 successfully loaded.")
 except Exception as e:
@@ -455,14 +455,37 @@ def tool_run_skill_tool(
                 "error": f"Tool '{tool_name}' not found in skill '{skill_id}'. Available tools: {available}"
             }, ensure_ascii=False)
 
-        # Resolve script path against skill_root_anchor: self
-        script_rel = tool_entry.get("entrypoint", {}).get("script", "")
-        script_path = skill_dir / script_rel
-
-        if not script_path.exists():
+        # Resolve & confine script path strictly inside skill_dir (prevents path traversal)
+        script_rel = str(tool_entry.get("entrypoint", {}).get("script", ""))
+        if not script_rel or "\x00" in script_rel:
             return json.dumps({
                 "status": "FAIL",
-                "error": f"Tool script '{script_rel}' declared in manifest does not exist at {script_path}."
+                "error": "Invalid entrypoint script path."
+            }, ensure_ascii=False)
+
+        skill_root_resolved = skill_dir.resolve()
+        script_path = (skill_dir / script_rel).resolve()
+        if not script_path.is_relative_to(skill_root_resolved) or not script_path.is_file():
+            return json.dumps({
+                "status": "FAIL",
+                "error": f"Tool script '{script_rel}' escapes skill root or does not exist."
+            }, ensure_ascii=False)
+
+        # Allowlist runtime & script extension
+        allowed_runtimes = {"python", "python3", "node"}
+        allowed_exts = {".py", ".js"}
+        runtime_name = str(tool_entry.get("entrypoint", {}).get("runtime", "python3")).lower()
+        if runtime_name not in allowed_runtimes or script_path.suffix.lower() not in allowed_exts:
+            return json.dumps({
+                "status": "FAIL",
+                "error": f"Unsupported runtime '{runtime_name}' or extension '{script_path.suffix}'."
+            }, ensure_ascii=False)
+
+        executable = sys.executable if script_path.suffix.lower() == ".py" else shutil.which("node")
+        if not executable:
+            return json.dumps({
+                "status": "FAIL",
+                "error": "Required runtime executable not found on PATH."
             }, ensure_ascii=False)
 
         # Build CLI flags dynamically from declared args contract
@@ -471,7 +494,7 @@ def tool_run_skill_tool(
             cli_args["target_path"] = target_path
             cli_args["target"] = target_path
 
-        cmd = [sys.executable, str(script_path)]
+        cmd = [executable, str(script_path)]
 
         declared_args = tool_entry.get("invocation", {}).get("args", [])
         supports_json_flag = False
@@ -490,25 +513,37 @@ def tool_run_skill_tool(
                 if da.get("type") == "boolean":
                     if val is True and flag:
                         cmd.append(flag)
-                elif flag:
-                    cmd.extend([flag, str(val)])
                 else:
-                    # Positional argument
-                    cmd.append(str(val))
+                    s_val = str(val)
+                    if "\x00" in s_val:
+                        return json.dumps({
+                            "status": "FAIL",
+                            "error": f"Invalid null byte in argument '{arg_name}'."
+                        }, ensure_ascii=False)
+                    if flag:
+                        cmd.extend([flag, s_val])
+                    else:
+                        if s_val.startswith("-"):
+                            return json.dumps({
+                                "status": "FAIL",
+                                "error": f"Positional argument '{arg_name}' must not start with '-'."
+                            }, ensure_ascii=False)
+                        cmd.append(s_val)
 
         # Force json output if supported
         if supports_json_flag and "--json" not in cmd:
             cmd.append("--json")
 
-        # Execute subprocess
+        # Execute subprocess strictly without shell interpretation
         proc = subprocess.run(
             cmd,
+            shell=False,
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
             timeout=60,
-            cwd=str(skill_dir)
+            cwd=str(skill_root_resolved)
         )
 
         stdout_clean = proc.stdout.strip()

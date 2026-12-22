@@ -2,13 +2,14 @@
 
 # 🧠 محرك تايدي فاكتور برين (`@tidyfactor/brain`)
 
-**نظام التشغيل الإدراكي، تصنيف الذاكرة الرباعي ومحرك التبديل الذكي بين المشاريع v3.0.0 لمحرك Antigravity IDE**
+**نظام التشغيل الإدراكي، تصنيف الذاكرة الرباعي ومحرك التبديل الذكي بين المشاريع v3.0.1 لمحرك Antigravity IDE**
 
 [![npm version](https://img.shields.io/npm/v/@tidyfactor/brain.svg?style=flat-square&color=6366F1)](https://www.npmjs.com/package/@tidyfactor/brain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-A855F7.svg?style=flat-square)](LICENSE)
 [![Architecture: TidyFactor](https://img.shields.io/badge/Architecture-TidyFactor--Skill-EC4899.svg?style=flat-square)](https://tidyfactor.com)
 [![Engine: Antigravity IDE](https://img.shields.io/badge/Engine-Antigravity--IDE-blue.svg?style=flat-square)](https://antigravity.google)
 [![Protocol: MCP v2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-00e599.svg?style=flat-square)](https://modelcontextprotocol.io)
+[![Security: Tier 1](https://img.shields.io/badge/Trust-Card%20%26%20Benchmark-10b981.svg?style=flat-square)](BENCHMARK.md)
 
 [ English ](README.md) • [ العربية ](README.ar.md) • [ فارسی ](README.fa.md) • [ Español ](README.es.md) • [ Português ](README.pt.md) • [ 简体中文 ](README.zh.md) • [ Deutsch ](README.de.md) • [ Français ](README.fr.md)
 

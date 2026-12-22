@@ -1,10 +1,10 @@
 <div align="center">
 
-# TidyFactor Brain `v3.0.0`
+# TidyFactor Brain `v3.0.1`
 
 **Kognitives Betriebssystem, 4-stufige Speichertaxonomie, Projekt-Umschalter und lokaler MCP-Server**
 
-[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg?style=flat-square)](package.json)
+[![Version](https://img.shields.io/badge/version-3.0.1-blue.svg?style=flat-square)](package.json)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg?style=flat-square)](LICENSE)
 [![Ecosystem](https://img.shields.io/badge/TidyFactor-Skills--LAB-purple.svg?style=flat-square)](https://github.com/TidyFactor)
 [![Compatibility](https://img.shields.io/badge/Agents-Antigravity%20|%20Claude%20|%20Cursor%20|%20Codex-orange.svg?style=flat-square)](SKILL.md)
@@ -17,7 +17,7 @@
 
 ## Überblick
 
-TidyFactor Brain bietet 4-stufige Speicherverwaltung, Kontext-Firewalls und einen nativen stdio-MCP-Server (v3.0.0).
+TidyFactor Brain bietet 4-stufige Speicherverwaltung, Kontext-Firewalls und einen nativen stdio-MCP-Server (v3.0.1).
 
 ## Schnellstart
 

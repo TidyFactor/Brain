@@ -5,6 +5,18 @@ All notable changes to the **@tidyfactor/brain** cognitive governance engine wil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.1] - 2026-12-22
+
+### Security
+- Hardened `tool_run_skill_tool` in `scripts/mcp_server.py` (`TT5`):
+  - Enforced strict script path confinement inside `skill_dir` (`resolve().is_relative_to()`), blocking `../` traversal and escaping symlinks.
+  - Added allowlists for runtime (`python`, `python3`, `node`) and script extension (`.py`, `.js`).
+  - Added null-byte rejection and positional flag-injection guard (rejecting positional args starting with `-`).
+  - Explicitly set `shell=False` on `subprocess.run`.
+
+### Documentation
+- Added `skill-card.md` (11 sections), `BENCHMARK.md` (Tier 1 security score + `Pending` live evals), `.skillspector-baseline.json`, and lightweight trust badges in `README.md` / `README.ar.md`.
+
 ## [3.0.0] - 2026-09-02
 
 ### 🚀 Added — Sovereign AI BaaS Production Services & 15 Tools Expansion
